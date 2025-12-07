@@ -1,0 +1,165 @@
+#- https://github.com/cprakash2118/AI267213-Dec25
+
+POint-01:-
+- Product -> Red Hat OpenShift
+- Add-ON service -> OpenShift AI 
+
+Table Of Contents (TOC):-
+- Classroom Environment:-
+  1-) Users Details:-
+      Login to VMs/Servers:-
+      - student/student [sudo access]
+      - root/redhat 	 
+	  
+	  Login to OCP cluster:-
+	  - admin/redhatocp [cluster-admin]
+	  - developer/developer [member only]
+	  - API URL - https://api.ocp4.example.com:6443 
+	  - Web Console - https://console-openshift-console.apps.ocp4.example.com 
+	  
+   2-) Domain/Network 
+       lab.example.com   172.25.250.0/24 
+	   ocp4.example.com  192.168.50.0/24 
+	   
+   3-) VMs/Servers Details:-
+       - workstation.lab.example.com  [ Jump node and used for OpenShift & AI dashboard ]
+	   - untility.lab.example.com 
+	   - ceph.ocp4.example.com 
+	   - registry.ocp4.example.com 
+	   - master01-03.ocp4.example.com 
+	   - worker01-03.ocp4.example.com    [AI/ML workload deployed]
+
+- Discussed about TOC:-
+- https://drdroid.io/
+######################
+Unit-1-) Introduction to Red Hat OpenShift AI:-
+
+- What is Artificial Intelligence (AI)?
+  Artificial Intelligence refers to machine performing tasks that normally required human Intelligence.
+
+- Common AI applications:-
+  - Spam detection:- 
+  - Recommendation System:- 
+  - Speech recognition:-
+  - Image recognition
+  - Disease diagnosis 
+  - Fraud detection 
+  - Price Prediction
+  
+- Relationship b/w Data Science (DS), Machine Learning (ML) and Artificial Intelligence (AI):-
+ #- Data Science (DS):-
+    Data Science focuses on collecting,cleaning, analyzing and extracting insight from data.
+
+  Example:- 
+    Data Scientist -> 10 years of BLR house price data. 
+	
+	Keys tasks:-
+	- data gathering 
+	- Data preprocessing 
+	- Data querying
+	- Data visulization 
+	- Big Data analysis.
+	etc 
+	
+  #- Machine Learning (ML):-
+     ML is subset of Data Science, where algorithum learn patterns from the data and make predictions.
+	 
+    Example:-
+	 House price predictions model:-
+	  input -> size, location, no of rooms, no of bedrooms etc 
+	  Output -> price predictions
+	  
+	  ML learns patterns from historical data.
+	  
+  
+  #- Artificial Intelligence (AI vs ML):-
+    AI - Broad field for Intelligence System.
+	ML - Technique inside AU that leanrs from data.
+	
+	AI chatbot -> use ML models to understand text.
+
+  Three types of AI that OpenShift supports:-
+   - Traditional Machine Learning (ML)
+   - Deep Learning (DL)
+   - Generative AI (LLMs/Diffusion models).
+
+ # - Traditional Machine Learning (ML)   
+   Traditional ML works mainly from structured data (tables, rows, columns etc).
+  
+    How OpenShift AI supports it:-
+	- Jupyter notebooks for experimentation.
+	- Container-based environment.
+	- Pipeline (Based on Tekton/0 for model training and deployment.
+
+    Example:-
+	Bank wants to predict house prices based on:-
+	Feature:-                Example:-
+	Area(Sq/ft)              1500
+	Location                 BLR 
+	Bedrooms                  3 
+	Age of the house          5 Years 
+	
+	ML model used -> Linear regression:-
+	
+	How the flow w.r.t OpenShift AI.
+    - Data scientist uses a Jupyter notebook to load CSV files.
+    - Train an ML model using "sciket-learn".
+    - Pipeline automatically validates accuracy 
+	- Your model is deployed as an API endpoints.
+	- Loan approval system calls API -> Get predicted price.
+	
+	- This way Traditional ML running on OpenShift AI.
+
+
+ # - Deep Learning (DL) on OpenShift AI:-
+  What is DL?
+  - Deep learning uses Neural Networks to lean from unstructured data:-
+    - Image
+    - Audio 
+    - Text 
+    - Video etc 
+       
+    DL requires GPU for training -> OpenShift AI privides GPU-enabled containers.
+
+   Example:- Image Recognition (Cat vs Dog)
+   Dataset -> images of cats and dogs.
+   Model   -> Convolution Neural Network (CNN).
+
+   Flow in OpenShift AI.
+   1. Developer select GPU-enabled notebook   (PyTorch/TensorFlow). -> WB
+   2. Upload image dataset.
+   3. Trains a CNN model using GPUs.
+   4. Model is tested and the served.
+   5. API receives an image "Cat" and "Dog" 
+ 
+ 
+ # Generative AI (LLMs/Diffusion) on OpenShift AI.
+   What is is?
+   Generative AI models can create new content:-
+     - Text -> ChatGTP-style 
+	 - IMage -> Midjourney-style 
+	 - Code -> GitHub Copilot-style 
+	 
+	 Run mostly on very large models like:-
+	 - GPT
+	 - LLaMA 
+	 - Mistral 
+	 - OpenVINO-optimized LLMs.
+	 
+	 
+    Example:- Costomer Support Chatbot (LLM).
+	
+	Input:-
+	 Why is my broadband connection slow.
+	   
+	LLM output:-
+	  "Your speed may vary due to network congestion. Try restating the route/access point.
+	
+	FLow in OpenShift AI.
+	- DS deploys an LLM based model into a notebook (Jupyter).
+	- Fine-tunes model using telco support data.
+	- OpenShift Pipleline Perform 
+	- OpenShift MOdel server deploy the chatbot API endpoint.
+	- Web portal/Mobile app calls the LLM API.
+	- 
+   
